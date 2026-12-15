@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found | Agung Arimbawa</title>
+    <style>
+      @font-face {
+        font-family: Inter;
+        src: url("assets/fonts/inter-latin-wght-normal.woff2");
+      }
+      @font-face {
+        font-family: Space;
+        src: url("assets/fonts/space-grotesk-latin-wght-normal.woff2");
+      }
+      @font-face {
+        font-family: Jet;
+        src: url("assets/fonts/jetbrains-mono-latin-wght-normal.woff2");
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f8f9fa;
+        color: #181a1b;
+        font:
+          500 1rem/1.65 Inter,
+          Arial,
+          sans-serif;
+        display: grid;
+        align-content: center;
+        min-height: 100vh;
+        padding: 6vw;
+      }
+      main {
+        width: min(100%, 42rem);
+        margin: auto;
+        border-top: 2px solid;
+        border-image: linear-gradient(90deg, #c5a367, #e8d5b0, #b59254) 1;
+        padding-top: 1.5rem;
+      }
+      p {
+        margin: 0.6rem 0;
+      }
+      h1 {
+        font:
+          700 clamp(2.6rem, 7vw, 5rem)/1.05 Space,
+          Arial,
+          sans-serif;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        margin: 0.7rem 0 1.2rem;
+      }
+      small {
+        font:
+          600 0.86rem/1.5 Jet,
+          monospace;
+        color: #5a6065;
+      }
+      a {
+        display: inline-block;
+        background: #181a1b;
+        color: #f8f9fa;
+        padding: 0.65rem 1rem;
+        text-decoration: none;
+        font-weight: 650;
+        margin-top: 1rem;
+      }
+      a:focus-visible {
+        outline: 3px solid #b59254;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <small>Agung Arimbawa / 404</small>
+      <h1>Page not found.</h1>
+      <p>Visit the portfolio to find achievements, projects and career history.</p>
+      <a href="./index.html" id="home-link">Back to portfolio</a>
+    </main>
+    <script>
+      (function () {
+        if (location.protocol === "file:") return;
+        const home = document.getElementById("home-link");
+        const parts = location.pathname.split("/").filter(Boolean);
+        const repo = "profile-agung-arimbawa";
+        const segment = parts.findIndex((part) => part.toLowerCase() === repo);
+        if (segment >= 0) home.href = "/" + parts.slice(0, segment + 1).join("/") + "/index.html";
+        else if (location.hostname.endsWith(".github.io") && parts.length > 1)
+          home.href = "/" + parts[0] + "/index.html";
+        else home.href = "/index.html";
+      })();
+    </script>
+  </body>
+</html>
